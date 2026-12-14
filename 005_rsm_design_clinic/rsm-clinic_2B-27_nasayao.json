@@ -1,0 +1,153 @@
+{
+ "app": "rsm-design-clinic",
+ "fileVersion": 2,
+ "toolVersion": "3.0 (27 Nov 2026)",
+ "created": 1797250655551,
+ "updated": 1797251585033,
+ "group": "2B-27",
+ "me": "Nasayao, Lorenz James Danao",
+ "cases": {
+  "practice": {
+   "flags": [],
+   "plan": {
+    "type": "ccd",
+    "alphaType": "rotatable",
+    "alphaCustom": 1.414,
+    "cp": 1,
+    "blocks": 1,
+    "cp1": 1,
+    "cp2": 0,
+    "randomize": false,
+    "independent": true,
+    "factors": [
+     {
+      "low": 4,
+      "high": 10
+     },
+     {
+      "low": 40,
+      "high": 100
+     }
+    ]
+   },
+   "text": {
+    "analysis": "",
+    "conclusion": ""
+   },
+   "revealed": false
+  },
+  "2B-27": {
+   "flags": [
+    {
+     "id": "fmxn8vuu2j822a",
+     "claim": "2B-27-13",
+     "quote": "Because the bath takes about 30 min to change temperature, the runs were grouped by temperature and done from the lowest to the highest setting over three days (Table 2).",
+     "cat": "rand",
+     "what": "Table 2 shows Day 1 has only 62 °C runs (runs 1-4), Day 2 only 67 °C (runs 5-13) and Day 3 only 72 °C (runs 14-17). Temperature is completely confounded with day and run order, so the large C effect (+4.675, p = 0.0008) and the C² and BC terms can't be separated from day-to-day drift. All 5 center points fall on Day 2, so they can't show day-to-day variation, and pure error is underestimated.",
+     "fix": "Treat temperature as a hard-to-change factor and run a split-plot design. Randomize the other runs within each temperature setting, and use Day as a block. Spread the center points across all 3 days (1-2 per day), each set up from fresh reagents. Repeat the study, fit Day as a block term, and check that the Day effect is small before trusting the temperature effects.",
+     "by": "m1",
+     "created": 1797251072474,
+     "updated": 1797251072474
+    },
+    {
+     "id": "fmxn8wpgysbgtx",
+     "claim": "2B-27-32",
+     "quote": "The center point in run 9 gave only 73.5%, below the other center points (74.8–75.5%); we treated it as a mistake and analyzed the remaining 16 runs.",
+     "cat": "model",
+     "what": "No cause for run 9 is recorded in the Notes column, and \"lower than the others\" is not an assignable cause. The five center points span 73.5-75.5, which is the normal scatter given a std. deviation of 1.91, and run 9's residual would sit well inside the Bonferroni limits (±4.408). Deleting it removes a legitimate pure-error replicate, which shrinks the pure-error estimate and inflates the lack-of-fit test.",
+     "fix": "Restore run 9 and refit the model on all 17 runs. Confirm it is not an outlier using its externally studentized residual. Delete a run only when a documented cause exists, and report any exclusion with its reason.",
+     "by": "m1",
+     "created": 1797251112178,
+     "updated": 1797251112178
+    },
+    {
+     "id": "fmxn8x8bmqejt5",
+     "claim": "2B-27-57",
+     "quote": "R² = 0.9501, so the model fits the data very well. The lack of fit is significant (p = 0.0030), but with an R² this high it can be ignored.",
+     "cat": "model",
+     "what": "The lack-of-fit F = 64.76 (p = 0.0030) means the model error is much larger than the pure error, so the model form is inadequate. R² measures how much variation is explained, not whether the model is adequate. Table 3 also shows significant lack of fit for every model (p = 0.0003, 0.0003, 0.0017), and the deletion of run 9 made it worse. The optimum and the prediction intervals can't be trusted until this is resolved.",
+     "fix": "Restore run 9 and refit, then retest lack of fit. If it is still significant, check for a day effect, try a transformation or an added term, or augment the design (for example with axial points). Don't optimize or confirm on a model with significant lack of fit.",
+     "by": "m1",
+     "created": 1797251136610,
+     "updated": 1797251136610
+    },
+    {
+     "id": "fmxn8z1ldq2lv5",
+     "claim": "2B-27-31",
+     "quote": "Table 2. Run sheet: 17 | 3 | 12 | 24 | 2.2 | 72 | 72.9 | Product darker than in the other runs.",
+     "cat": "design",
+     "what": "Std 12 should be 18 / 2.2 / 72, but the sheet shows ethanol 24. That makes it a corner (all three factors high), which contradicts the report's own statement that a BBD has no corner runs. The darker product suggests charring or side products at high acid plus high temperature, so the 72.9% isolated yield may include impurities. The design as run is not a true BBD.",
+     "fix": "Repeat Std 12 at the correct settings (18 / 2.2 / 72). Check the purity of the product by melting point (about 88-90 °C), then refit. Consider lowering the upper acid or temperature limit if charring recurs.",
+     "by": "m1",
+     "created": 1797251221201,
+     "updated": 1797251221201
+    },
+    {
+     "id": "fmxn909pdhy392",
+     "claim": "2B-27-72",
+     "quote": "Figure 4 (temperature held at 62 °C) shows a wide region of high isolated yield, so temperature can be set anywhere between 62 and 72 °C without leaving it.",
+     "cat": "opt",
+     "what": "Figure 4 is a slice at 62 °C only, so it says nothing about other temperatures. Temperature has the largest effect (C = +4.675). In Figure 5, yield rises from about 68% at 62 °C to about 77% at 72 °C. The BC term is also significant (+3.975, p = 0.0093), so the best H₂SO₄ ratio changes with temperature. The recommendation (19.6 / 1.42 / 62 °C, 72.2%) comes from the worst end of the temperature range. The stationary point (19.6 / 1.76 / 71.4 °C) predicts 77.6%.",
+     "fix": "Optimize on the full model, not on one slice. Recommend the stationary point (about 19.6 / 1.76 / 71.4 °C) after refitting with run 9 restored, and show contours at 67 and 72 °C. Then run at least 3 confirmation runs there.",
+     "by": "m1",
+     "created": 1797251278369,
+     "updated": 1797251278369
+    },
+    {
+     "id": "fmxn9107twuemz",
+     "claim": "2B-27-82",
+     "quote": "For production in the 200-L pilot reactor we recommend raising the temperature to 81 °C to shorten the batch, since the isolated yield should rise even further.",
+     "cat": "confirm",
+     "what": "The study covered 62-72 °C, so 81 °C is extrapolation. It is also above the boiling point of ethanol (78 °C), so open reflux isn't possible and it is unsafe. The curve is flattening (C² = −2.425, and the C curve in Figure 5 levels off), so \"rise even further\" is not supported. No pilot-scale data exist.",
+     "fix": "Recommend settings inside the studied region (about 71.4 °C, not above 72 °C). If higher temperatures matter, run a new designed study in pressure-rated equipment. Run scale-up confirmation runs at 200 L before claiming the yield holds.",
+     "by": "m1",
+     "created": 1797251312729,
+     "updated": 1797251312729
+    }
+   ],
+   "plan": {
+    "type": "bbd",
+    "alphaType": "rotatable",
+    "alphaCustom": 1.682,
+    "cp": 5,
+    "blocks": 1,
+    "cp1": 5,
+    "cp2": 0,
+    "randomize": true,
+    "independent": true,
+    "factors": [
+     {
+      "low": 12,
+      "high": 24
+     },
+     {
+      "low": 1.4,
+      "high": 2.2
+     },
+     {
+      "low": 62,
+      "high": 72
+     }
+    ]
+   },
+   "text": {
+    "analysis": "Restore run 9 and analyze all 17 runs, since no assignable cause was recorded for it. Because temperature is hard to change, run it as a split-plot design (temperature as the whole-plot factor) with Day as a block. Spread the center points across the 3 days, each prepared fresh, and randomize the order of the runs within each temperature setting. Fit the full quadratic model with Day as a block and reduce it with backward elimination, keeping hierarchy. Do not accept the model while lack of fit is significant: check pure error with the restored run 9, then try a transformation or add terms if needed. Repeat std 12 at 18 / 2.2 / 72 °C, because run 17 was set at ethanol 24, and check product purity by melting point. Check the externally studentized residuals against the Bonferroni limits, the residuals against run order and day, and the Box-Cox plot. Optimize on the full model and verify that the stationary point is a maximum inside the studied region.",
+    "conclusion": "Recommend settings at the refitted stationary point, near 19.6 mol/mol ethanol, 1.76 mol/mol H₂SO₄ and 71.4 °C. This is inside the studied region and below ethanol's boiling point (78 °C), so it stays within the limits. 81 °C is not recommended or any scale-up without new data. At least run 3 confirmation runs at these settings, set up from fresh reagents, in random order and across different days. Judge the mean of the confirmation runs against the 95% prediction interval for the mean of 3 runs, not the confidence interval or a single predicted value. If the mean falls outside, refit with the new runs included. Confirm at pilot scale before claiming the yield holds in the 200-L reactor."
+   },
+   "revealed": false
+  }
+ },
+ "statement": {
+  "contrib": {},
+  "ai": "Claude was used to help me understand the concepts and the statistics and how this model works.",
+  "agree": true
+ },
+ "groupInfo": {
+  "id": "2B-27",
+  "section": "BSChE 2B",
+  "members": [
+   "Nasayao, Lorenz James Danao"
+  ],
+  "caseId": "2B-27"
+ }
+}
